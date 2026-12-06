@@ -16,7 +16,7 @@ class Note(QGraphicsRectItem):
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemSendsGeometryChanges)
         self.setAcceptHoverEvents(True)
 
-        self.setBrush(QBrush(QColor("red")))
+        self.setBrush(QBrush(QColor("green")))
         self.resizing = False
 
         
@@ -75,8 +75,6 @@ class Note(QGraphicsRectItem):
 
     def itemChange(self, change, value):
 
-        grid_height = 12
-
         if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
             x = round(value.x() / self.parentGrid.note_min_length) * self.parentGrid.note_min_length
             y = round(value.y() / self.parentGrid.note_height) * self.parentGrid.note_height
@@ -85,7 +83,6 @@ class Note(QGraphicsRectItem):
             x = max(0, x)
 
             # Prevent going beyond top/bottom boundaries
-            #TODO: check actual grid parameters isntead of hardcoded oens
             max_y = self.parentGrid.note_height * self.parentGrid.grid_height - self.rect().height()
             y = max(0, min(y, max_y))
 

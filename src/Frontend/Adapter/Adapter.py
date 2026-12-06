@@ -26,10 +26,13 @@ class Adapter:
 
         for note in notes:
 
+            notePitch = list(self.get_current_track().scale.keys())[int(note.pos().y() / height)]
+            print("NOTEPITCH ", notePitch, self.get_current_track().scale[notePitch])
+
             newNote = Data.Note(
                 start=note.pos().x() / min_length * gridUnitLengthSec,
                 duration=note.rect().width() / min_length * gridUnitLengthSec,
-                pitch=1200 - (note.pos().y() + 100.0)
+                pitch=self.get_current_track().scale[notePitch]
             )
             segment.notes.append(newNote)
         

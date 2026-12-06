@@ -9,8 +9,8 @@ class GridScene(QGraphicsScene):
         super().__init__(parent)
         self.adapter = adapter
 
-        self.note_min_length = 40    # minimal note length
-        self.note_height = 50  # static note height
+        self.note_min_length = 10    # minimal note length
+        self.note_height = 30  # static note height
 
         track = self.adapter.get_current_track()
         self.grid_height = len(track.scale)
