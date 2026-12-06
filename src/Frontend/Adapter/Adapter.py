@@ -1,0 +1,42 @@
+from Backend.Antennae import Data
+from Backend.Chrysalis import Mixer
+from Backend.Chirp import Presets
+
+import sounddevice
+
+class Adapter:
+    """Adapter serves for communication between Exoskeleton GUI and Application and Backend
+    All requests from Exoskeleton to AppState must go via Adapter, and back
+    """
+
+    def __init__(self):
+        """Requires main_window and app_state to be set manually before usage"""
+        self.main_window = None
+        self.app_state = None
+
+    def pianoroll_to_melody(self, pianoroll):
+
+        melodyInfo = pianoroll.getMelody()
+        notes = melodyInfo[0]
+        min_length = melodyInfo[1]
+        height = melodyInfo[2]
+
+        gridUnitLengthSec = 0.125   # 1 min_length to seconds
+        segment = Data.Segment(0.0, 30.0, [])
+
+        for note in notes:
+
+            newNote = Data.Note(
+                start=note.pos().x() / min_length * gridUnitLengthSec,
+                duration=note.rect().width() / min_length * gridUnitLengthSec,
+                pitch=1200 - (note.pos().y() + 100.0)
+            )
+            segment.notes.append(newNote)
+        
+        print(segment, segment.notes)
+
+        sound = Mixer.segment_to_melody(Presets.ADSRsine, segment)
+        sounddevice.play(sound)
+
+    def get_current_track(self):
+        return self.app_state.current_track

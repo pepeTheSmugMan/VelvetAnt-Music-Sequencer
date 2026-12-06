@@ -5,11 +5,15 @@ from PySide6.QtCore import *
 class GridScene(QGraphicsScene):
     """QGraphicsScene overwritten to draw a grid in the background for the notes"""
 
-    def __init__(self, parent=None):
+    def __init__(self, adapter, parent=None):
         super().__init__(parent)
+        self.adapter = adapter
+
         self.note_min_length = 40    # minimal note length
         self.note_height = 50  # static note height
-        self.grid_height = 12           # number of notes
+
+        track = self.adapter.get_current_track()
+        self.grid_height = len(track.scale)
 
         self.setSceneRect(
             0,

@@ -34,7 +34,7 @@ ADSRdialSine = ADSRSynth(
     attack=0.1,
     decay=0.1,
     sustain=0.7,
-    release=0.5,
+    release=0.3,
     peak=1.0,
     phase_generator=DialPhaseGenerator(10, 20, Instrument)
 )

@@ -7,14 +7,15 @@ from .PianoRoll import PianoRoll
 
 class MainWindow(QMainWindow):
 
-    def __init__(self):
+    def __init__(self, adapter):
         super().__init__()
+        self.adapter = adapter
 
         self.setWindowTitle("VelvetAnt")
 
         self.init_menubar()
 
-        pianoRoll = PianoRoll(self)
+        pianoRoll = PianoRoll(adapter, self)
         self.setCentralWidget(pianoRoll)
 
 

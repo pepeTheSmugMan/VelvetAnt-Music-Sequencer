@@ -4,18 +4,14 @@ from PySide6.QtCore import *
 from .Note import Note
 from .GridScene import GridScene
 
-from Backend.Antennae import Data
-from Backend.Chrysalis import Mixer
-from Backend.Chirp import Presets
-import sounddevice
-
 class PianoRoll(QWidget):
 
-    def __init__(self, parent=None):
+    def __init__(self, adapter, parent=None):
         super().__init__(parent)
+        self.adapter = adapter
 
         # initialise scene and view for it
-        self.scene = GridScene(self)
+        self.scene = GridScene(adapter, self)
         self.view = QGraphicsView(self.scene)
 
         # set scrollbars (we dont know final measurements yet)
@@ -54,8 +50,10 @@ class PianoRoll(QWidget):
         layout.addWidget(button)
 
         button2 = QPushButton('Play')
-        button2.clicked.connect(self.play)
+        button2.clicked.connect(lambda _ : adapter.pianoroll_to_melody(self))
         layout.addWidget(button2)
+
+    
 
     def mousePressEvent(self, event):
 
@@ -69,26 +67,5 @@ class PianoRoll(QWidget):
             note.setPos(pos)
 
     def getMelody(self):
-        pass
-
-    def play(self):
-
-        gridUnitLengthSec = 0.125
-        segment = Data.Segment(0.0, 30.0, [])
-        
-        for note in self.scene.items():
-            
-            newNote = Data.Note(
-                start=note.pos().x() / self.scene.note_min_length * gridUnitLengthSec,
-                duration=note.rect().width() / self.scene.note_min_length * gridUnitLengthSec,
-                pitch=1200 - (note.pos().y() + 100.0)
-            )
-            segment.notes.append(newNote)
-            print(note)
-        
-        print(segment, segment.notes)
-
-        sound = Mixer.segment_to_melody(Presets.ADSRsine, segment)
-        sounddevice.play(sound)
-
-        return
+        """Returns 3 items: graphical rect items of notes, minimal length and height of graphical notes"""
+        return self.scene.items(), self.scene.note_min_length, self.scene.note_height
