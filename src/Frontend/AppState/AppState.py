@@ -7,7 +7,7 @@ from dataclasses import dataclass
 class trackInfo:
     name: str
     instrument: Instruments.Instrument
-    scale: dict = PianoScale.scale
+    scale: dict
 
 
 class AppState:
@@ -25,6 +25,7 @@ class AppState:
             trackInfo(
                 name = "instrument",
                 instrument = Presets.ADSRdialSine,
+                scale = PianoScale.scale
             )
         )
 
