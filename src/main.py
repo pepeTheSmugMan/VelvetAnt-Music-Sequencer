@@ -1,4 +1,4 @@
-from Exoskeleton import GUI
+from Frontend.Exoskeleton import GUI
 
 if __name__ == "__main__":
 

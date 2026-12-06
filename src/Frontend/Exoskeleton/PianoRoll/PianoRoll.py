@@ -4,9 +4,9 @@ from PySide6.QtCore import *
 from .Note import Note
 from .GridScene import GridScene
 
-from Antennae import Data
-from Chrysalis import Mixer
-from Chirp import Presets
+from Backend.Antennae import Data
+from Backend.Chrysalis import Mixer
+from Backend.Chirp import Presets
 import sounddevice
 
 class PianoRoll(QWidget):
@@ -60,13 +60,16 @@ class PianoRoll(QWidget):
     def mousePressEvent(self, event):
 
         if (event.button() == Qt.MouseButton.LeftButton):
-            note = Note()
+            note = Note(self.scene)
             self.scene.addItem(note)
 
             #! BUG: coordinates respond more to the grid than spaces between them,
             #! which makes it unintuitive
             pos = self.view.mapToScene(event.position().toPoint())
             note.setPos(pos)
+
+    def getMelody(self):
+        pass
 
     def play(self):
 
@@ -76,8 +79,8 @@ class PianoRoll(QWidget):
         for note in self.scene.items():
             
             newNote = Data.Note(
-                start=note.pos().x() / self.scene.grid_size * gridUnitLengthSec,
-                duration=note.rect().width() / self.scene.grid_size * gridUnitLengthSec,
+                start=note.pos().x() / self.scene.note_min_length * gridUnitLengthSec,
+                duration=note.rect().width() / self.scene.note_min_length * gridUnitLengthSec,
                 pitch=1200 - (note.pos().y() + 100.0)
             )
             segment.notes.append(newNote)
