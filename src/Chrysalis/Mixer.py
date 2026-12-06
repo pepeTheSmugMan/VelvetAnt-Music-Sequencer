@@ -6,7 +6,13 @@ class Mixer:
 
     @staticmethod
     def segment_to_melody(instrument, segment):
-        return instrument.create_melody(segment, Mixer.speed)
+        audio = instrument.create_melody(segment, Mixer.speed)
+        return Mixer.clip(audio)
+
+    @staticmethod
+    def clip(audio):
+        audio = np.clip(audio, -1, 1)
+        return audio
 
     @staticmethod
     def track_to_melody():

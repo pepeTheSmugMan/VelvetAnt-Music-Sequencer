@@ -8,7 +8,7 @@ class Instrument(ABC):
     """abstract class for implementing synth instruments"""
 
     sample_rate = 48000
-    volume = 0.5
+    volume = 0.3
 
     @abstractmethod
     def create_tone(self) -> np.ndarray:
@@ -47,7 +47,7 @@ class Instrument(ABC):
                 output = np.concatenate([output, np.zeros(len(output))])
                 output[index:(index+len(sound))] += sound
         
-        return np.clip(output, -1, 1)
+        return output
 
 
 

@@ -85,7 +85,7 @@ class PianoRoll(QWidget):
         
         print(segment, segment.notes)
 
-        sound = Mixer.segment_to_melody(Presets.sine, segment)
+        sound = Mixer.segment_to_melody(Presets.ADSRsine, segment)
         sounddevice.play(sound)
 
         return

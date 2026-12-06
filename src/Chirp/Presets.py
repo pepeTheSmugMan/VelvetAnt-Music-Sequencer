@@ -26,7 +26,8 @@ noise = Noise()
 silence = Silence()
 
 #ADSR
-ADSRsine = ADSRSynth(np.sin, 0.1, 0.1, 0.7, 0.5, 1.0)
+ADSRsine = ADSRSynth(np.sin, 0.1, 0.1, 0.7, 0.5, 0.8)
+ADSRtangent = ADSRSynth(np.tan, 0.1, 0.1, 0.7, 0.5, 1.0)
 
 ADSRdialSine = ADSRSynth(
     tone_function= np.sin,
