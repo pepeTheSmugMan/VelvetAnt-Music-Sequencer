@@ -10,7 +10,7 @@ class GridScene(QGraphicsScene):
         self.adapter = adapter
 
         self.note_min_length = 10    # minimal note length
-        self.note_height = 30  # static note height
+        self.note_height = 15  # static note height
 
         track = self.adapter.get_current_track()
         self.grid_height = len(track.scale)
@@ -29,18 +29,36 @@ class GridScene(QGraphicsScene):
         top = int(rect.top()) - (int(rect.top()) % self.note_height)
         bottom = (self.note_height * (self.grid_height))
 
-        lines = []
+        horizontalLines = [] # quarter note
+        barLines = [] # (takt)
+        grayLines = [] 
+        verticalLines = []
 
         x = left
         while x < rect.right():
-            lines.append(QLineF(x, rect.top(), x, bottom))
+            if x % (self.note_min_length * 16) == 0:
+                barLines.append(QLineF(x, rect.top(), x, bottom))
+            elif x % (self.note_min_length * 4) == 0:
+                horizontalLines.append(QLineF(x, rect.top(), x, bottom))
+            else:
+                grayLines.append(QLineF(x, rect.top(), x, bottom))
+
             x += self.note_min_length
 
         y = top
 
         while y < bottom + self.note_height:
-            lines.append(QLineF(rect.left(), y, rect.right(), y))
+            verticalLines.append(QLineF(rect.left(), y, rect.right(), y))
             y += self.note_height
 
-        painter.setPen(QPen(QColor(200, 200, 200), 0))
-        painter.drawLines(lines)
+        painter.setPen(QPen(QColor(180, 180, 180), 0))
+        painter.drawLines(horizontalLines)
+
+        painter.setPen(QPen(QColor(200, 200, 200), 3))
+        painter.drawLines(barLines)
+
+        painter.setPen(QPen(QColor(80, 80, 80), 0))
+        painter.drawLines(grayLines)     
+
+        painter.setPen(QPen(QColor(100, 100, 100), 0))
+        painter.drawLines(verticalLines)

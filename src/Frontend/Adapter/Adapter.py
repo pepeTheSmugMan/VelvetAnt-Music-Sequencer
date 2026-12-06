@@ -21,7 +21,7 @@ class Adapter:
         min_length = melodyInfo[1]
         height = melodyInfo[2]
 
-        gridUnitLengthSec = 0.125   # 1 min_length to seconds
+        gridUnitLengthSec = 0.25   # 1 min_length to seconds
         segment = Data.Segment(0.0, 30.0, [])
 
         for note in notes:

@@ -9,7 +9,7 @@ class Note(QGraphicsRectItem):
     def __init__(self, parentGrid):
 
         self.parentGrid = parentGrid
-        super().__init__(0, 0, self.parentGrid.note_min_length, self.parentGrid.note_height)
+        super().__init__(0, 0, self.parentGrid.note_min_length * 4, self.parentGrid.note_height)
 
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable)
