@@ -6,9 +6,10 @@ class Note(QGraphicsRectItem):
 
     RESIZE_MARGIN = 10
 
-    def __init__(self, parentGrid):
+    def __init__(self, parentGrid, adapter):
 
         self.parentGrid = parentGrid
+        self.adapter = adapter
         super().__init__(0, 0, self.parentGrid.note_min_length * 4, self.parentGrid.note_height)
 
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
@@ -18,6 +19,7 @@ class Note(QGraphicsRectItem):
 
         self.setBrush(QBrush(QColor("green")))
         self.resizing = False
+        self.previous_y = None
 
         
     def hoverMoveEvent(self, event):
@@ -65,8 +67,8 @@ class Note(QGraphicsRectItem):
             event.accept()
             return
 
+        
         super().mouseMoveEvent(event)
-
 
     def mouseReleaseEvent(self, event):
         self.resizing = False
@@ -74,7 +76,7 @@ class Note(QGraphicsRectItem):
 
 
     def itemChange(self, change, value):
-
+        
         if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
             x = round(value.x() / self.parentGrid.note_min_length) * self.parentGrid.note_min_length
             y = round(value.y() / self.parentGrid.note_height) * self.parentGrid.note_height
@@ -88,4 +90,18 @@ class Note(QGraphicsRectItem):
 
             return QPointF(x, y)
 
+        elif change == QGraphicsItem.GraphicsItemChange.ItemPositionHasChanged:
+            if self.pos().y() != self.previous_y:
+                self.play()
+
+            self.previous_y = self.pos().y()
+
         return super().itemChange(change, value)
+
+    def play(self):
+        self.adapter.pianoroll_to_melody(
+            [[self], 
+            self.parentGrid.note_min_length, 
+            self.parentGrid.note_height],
+            singleNote=True
+        )

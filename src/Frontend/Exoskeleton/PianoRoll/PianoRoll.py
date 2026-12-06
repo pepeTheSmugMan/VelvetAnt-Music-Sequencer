@@ -1,6 +1,8 @@
 from PySide6.QtWidgets import *
 from PySide6.QtGui import *
 from PySide6.QtCore import *
+from PySide6.QtCore import QTimer
+
 from .Note import Note
 from .GridScene import GridScene
 
@@ -86,24 +88,23 @@ class PianoRoll(QWidget):
         VLayout2.addWidget(button)
 
         button2 = QPushButton('Play')
-        button2.clicked.connect(lambda _ : adapter.pianoroll_to_melody(self))
+        button2.clicked.connect(lambda _ : adapter.pianoroll_to_melody(self.getMelody()))
         VLayout2.addWidget(button2)
 
         HLayout1.addLayout(VLayout2)
 
-        # end
         VLayout0.addLayout(HLayout1)
+
+        QTimer.singleShot(10, lambda: self.view.horizontalScrollBar().setValue(0))
 
     
 
     def mousePressEvent(self, event):
 
         if (event.button() == Qt.MouseButton.LeftButton):
-            note = Note(self.scene)
+            note = Note(self.scene, adapter=self.adapter)
             self.scene.addItem(note)
 
-            #! BUG: coordinates respond more to the grid than spaces between them,
-            #! which makes it unintuitive
             pos = self.view.mapFromParent(event.position().toPoint())
             pos = self.view.mapToScene(pos)
 

@@ -6,7 +6,7 @@ import sounddevice
 
 class Adapter:
     """Adapter serves for communication between Exoskeleton GUI and Application and Backend
-    All requests from Exoskeleton to AppState must go via Adapter, and back
+    All requests from Exoskeleton to AppState or Backend must go via Adapter
     """
 
     def __init__(self):
@@ -14,10 +14,8 @@ class Adapter:
         self.main_window = None
         self.app_state = None
 
-    def pianoroll_to_melody(self, pianoroll):
+    def pianoroll_to_melody(self, melodyInfo, singleNote = False):
         
-
-        melodyInfo = pianoroll.getMelody()
         notes = melodyInfo[0]
         min_length = melodyInfo[1]
         height = melodyInfo[2]
@@ -28,16 +26,24 @@ class Adapter:
         for note in notes:
 
             notePitch = list(self.get_current_track().scale.keys())[int(note.pos().y() / height)]
-            print("NOTEPITCH ", notePitch, self.get_current_track().scale[notePitch])
+            #print("NOTEPITCH ", notePitch, self.get_current_track().scale[notePitch])
 
-            newNote = Data.Note(
-                start=note.pos().x() / min_length * gridUnitLengthSec,
-                duration=note.rect().width() / min_length * gridUnitLengthSec,
-                pitch=self.get_current_track().scale[notePitch]
-            )
+            if singleNote:
+                segment = Data.Segment(0.0, 10.0, [])
+                newNote = Data.Note(
+                    start= 0 / min_length * gridUnitLengthSec,
+                    duration= 4 * gridUnitLengthSec,
+                    pitch=self.get_current_track().scale[notePitch]
+                )
+            else:
+                newNote = Data.Note(
+                    start=note.pos().x() / min_length * gridUnitLengthSec,
+                    duration=note.rect().width() / min_length * gridUnitLengthSec,
+                    pitch=self.get_current_track().scale[notePitch]
+                )
             segment.notes.append(newNote)
         
-        print(segment, segment.notes)
+        #print(segment, segment.notes)
 
         sound = Mixer.segment_to_melody(self.get_current_track().instrument, segment)
         sounddevice.play(sound)
