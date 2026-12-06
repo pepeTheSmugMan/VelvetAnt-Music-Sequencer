@@ -39,4 +39,13 @@ ADSRdialSine = ADSRSynth(
     phase_generator=DialPhaseGenerator(10, 20, Instrument)
 )
 
+ADSRSquare = ADSRSynth(
+    tone_function= signal.square,
+    attack=0.1,
+    decay=0.1,
+    sustain=0.7,
+    release=0.1,
+    peak=1.0,
+)
+
 ADSRbasicSine = ADSRSynth(np.sin) # same as sine

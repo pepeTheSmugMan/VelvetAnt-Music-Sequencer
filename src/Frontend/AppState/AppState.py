@@ -14,6 +14,7 @@ class AppState:
     
     def __init__(self):
 
+        self.tempo: int = 180
         self.tracks: list[trackInfo] = []
         self.current_track: trackInfo | None = None
 
@@ -24,7 +25,7 @@ class AppState:
         self.tracks.append(
             trackInfo(
                 name = "instrument",
-                instrument = Presets.ADSRdialSine,
+                instrument = Presets.ADSRSquare,
                 scale = PianoScale.scale
             )
         )

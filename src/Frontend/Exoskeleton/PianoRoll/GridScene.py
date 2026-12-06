@@ -54,11 +54,11 @@ class GridScene(QGraphicsScene):
         painter.setPen(QPen(QColor(180, 180, 180), 0))
         painter.drawLines(horizontalLines)
 
-        painter.setPen(QPen(QColor(200, 200, 200), 3))
-        painter.drawLines(barLines)
-
         painter.setPen(QPen(QColor(80, 80, 80), 0))
         painter.drawLines(grayLines)     
 
         painter.setPen(QPen(QColor(100, 100, 100), 0))
         painter.drawLines(verticalLines)
+
+        painter.setPen(QPen(QColor(200, 200, 200), 3))
+        painter.drawLines(barLines)

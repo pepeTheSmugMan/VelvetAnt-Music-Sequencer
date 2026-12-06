@@ -15,13 +15,14 @@ class Adapter:
         self.app_state = None
 
     def pianoroll_to_melody(self, pianoroll):
+        
 
         melodyInfo = pianoroll.getMelody()
         notes = melodyInfo[0]
         min_length = melodyInfo[1]
         height = melodyInfo[2]
 
-        gridUnitLengthSec = 0.25   # 1 min_length to seconds
+        gridUnitLengthSec = (60.0 / self.app_state.tempo)/4.0   # 1 min_length to seconds
         segment = Data.Segment(0.0, 30.0, [])
 
         for note in notes:
@@ -38,7 +39,7 @@ class Adapter:
         
         print(segment, segment.notes)
 
-        sound = Mixer.segment_to_melody(Presets.ADSRsine, segment)
+        sound = Mixer.segment_to_melody(self.get_current_track().instrument, segment)
         sounddevice.play(sound)
 
     def get_current_track(self):
