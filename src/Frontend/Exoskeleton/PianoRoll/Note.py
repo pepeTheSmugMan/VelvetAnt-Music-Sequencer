@@ -10,7 +10,11 @@ class Note(QGraphicsRectItem):
 
         self.parentGrid = parentGrid
         self.adapter = adapter
-        super().__init__(0, 0, self.parentGrid.note_min_length * 4, self.parentGrid.note_height)
+        super().__init__(
+            0, 
+            0, 
+            self.parentGrid.note_min_length * self.parentGrid.adapter.get_note_length(), 
+            self.parentGrid.note_height)
 
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsSelectable)
@@ -62,6 +66,10 @@ class Note(QGraphicsRectItem):
                 0,
                 width,
                 self.parentGrid.note_height
+            )
+
+            self.parentGrid.adapter.set_note_length(
+                int(width / self.parentGrid.note_min_length)
             )
 
             event.accept()

@@ -95,7 +95,13 @@ class PianoRoll(QWidget):
 
         VLayout0.addLayout(HLayout1)
 
-        QTimer.singleShot(10, lambda: self.view.horizontalScrollBar().setValue(0))
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        # set scrollbar progress to 0 after loading
+        self.view.horizontalScrollBar().setValue(
+            self.view.horizontalScrollBar().minimum()
+        )
 
     
 

@@ -3,6 +3,7 @@ from Backend.Chrysalis import Mixer
 from Backend.Chirp import Presets
 
 import sounddevice
+from scipy.io import wavfile
 
 class Adapter:
     """Adapter serves for communication between Exoskeleton GUI and Application and Backend
@@ -46,7 +47,17 @@ class Adapter:
         #print(segment, segment.notes)
 
         sound = Mixer.segment_to_melody(self.get_current_track().instrument, segment)
+
+        wavfile.write("output.wav", 44100, sound.astype("float32"))
         sounddevice.play(sound)
 
     def get_current_track(self):
         return self.app_state.current_track
+
+    def get_note_length(self):
+        return self.app_state.current_note_length
+
+    def set_note_length(self, length: int):
+        if((length <= 0) or not isinstance(length, int)):
+            raise AttributeError("note length must be integer above 1, but was ", length, type(length))
+        self.app_state.current_note_length = length
