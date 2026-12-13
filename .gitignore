@@ -6,3 +6,7 @@ __pycache__/
 
 self_notes/
 *.wav
+
+build/
+dist/
+*.spec

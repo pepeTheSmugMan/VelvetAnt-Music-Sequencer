@@ -3,6 +3,7 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 
 from .PianoRoll import PianoRoll
+from .TrackRoll import TrackRoll
 
 
 class MainWindow(QMainWindow):
@@ -17,6 +18,8 @@ class MainWindow(QMainWindow):
 
         pianoRoll = PianoRoll(adapter, self)
         self.setCentralWidget(pianoRoll)
+        # trackRoll = TrackRoll(adapter, self)
+        # self.setCentralWidget(trackRoll)
 
 
     def init_menubar(self):

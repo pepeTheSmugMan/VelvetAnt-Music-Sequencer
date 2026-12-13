@@ -13,7 +13,7 @@ class Note(QGraphicsRectItem):
         super().__init__(
             0, 
             0, 
-            self.parentGrid.note_min_length * self.parentGrid.adapter.get_note_length(), 
+            self.parentGrid.note_min_length * self.parentGrid.adapter.get_note_length(), # length of last resized note
             self.parentGrid.note_height)
 
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
