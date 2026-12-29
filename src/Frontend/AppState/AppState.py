@@ -15,8 +15,15 @@ class AppState:
     
     def __init__(self):
 
+        self.metre = [3,2]              # 0 = upper (amount), 1 = lower (value)
+        self.note_split = 64        # how many units in one full note
+        self.visible_split = 16     # how many VISIBLE units in one full note
+
         self.tempo: int = 180
-        self.current_note_length = 4        #last clicked note (in minimal units)
+        self.current_note_length = (
+            self.note_split 
+            / self.metre[1]
+        )       
         self.tracks: list[trackInfo] = []
         self.current_track: trackInfo | None = None
 

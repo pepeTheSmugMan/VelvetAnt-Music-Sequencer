@@ -61,3 +61,15 @@ class Adapter:
         if((length <= 0) or not isinstance(length, int)):
             raise AttributeError("note length must be integer above 1, but was ", length, type(length))
         self.app_state.current_note_length = length
+    
+    def tempo(self):
+        return self.app_state.tempo
+
+    def metre(self):
+        return self.app_state.metre
+    
+    def note_split(self):
+        return self.app_state.note_split
+    
+    def visible_split(self):
+        return self.app_state.visible_split

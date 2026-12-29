@@ -55,10 +55,11 @@ class Note(QGraphicsRectItem):
         if self.resizing:
             width = event.pos().x()
 
+            # calculate snapping unit
             visible_split = (
                 self.parentGrid.note_min_length
-                * self.parentGrid.min_note_split
-                / self.parentGrid.min_visible_split
+                * self.adapter.note_split()
+                / self.adapter.visible_split()
             )
 
             # Snap width to grid
@@ -92,7 +93,12 @@ class Note(QGraphicsRectItem):
     def itemChange(self, change, value):
         
         if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
-            x = round(value.x() / self.parentGrid.note_min_length) * self.parentGrid.note_min_length
+            visible_split = (
+                self.parentGrid.note_min_length
+                * self.adapter.note_split()
+                / self.adapter.visible_split()
+            )
+            x = round(value.x() / visible_split) * visible_split
             y = round(value.y() / self.parentGrid.note_height) * self.parentGrid.note_height
 
             # Prevent going beyond left boundary
@@ -105,6 +111,7 @@ class Note(QGraphicsRectItem):
             return QPointF(x, y)
 
         elif change == QGraphicsItem.GraphicsItemChange.ItemPositionHasChanged:
+            # play sound if changed note tone
             if self.pos().y() != self.previous_y:
                 self.play()
 

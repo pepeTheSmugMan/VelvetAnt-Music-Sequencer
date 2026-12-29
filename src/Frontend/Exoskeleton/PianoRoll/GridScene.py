@@ -9,10 +9,6 @@ class GridScene(QGraphicsScene):
         super().__init__(parent)
         self.adapter = adapter
 
-        self.metre = [4,4]              # 0 = upper (amount), 1 = lower (value)
-        self.min_note_split = 64        # how many units in one full note
-        self.min_visible_split = 16     # how many VISIBLE units in one full note
-
         self.note_min_length = 2        # minimal note length in pixels (graphic interval of min_note_split) 
         self.note_height = 15           # static note height
 
@@ -38,14 +34,19 @@ class GridScene(QGraphicsScene):
         minSplitLines = [] 
         verticalLines = []
 
+        
+        metre = self.adapter.metre()
+        min_note_split = self.adapter.note_split()
+        min_visible_split = self.adapter.visible_split()
+        note_len = self.note_min_length * (min_note_split / metre[1])
+
         x = left
-        note_len = self.note_min_length * (self.min_note_split / self.metre[1])
         while x < rect.right():
-            if x % (note_len * self.metre[0]) == 0:
+            if x % (note_len * metre[0]) == 0:
                 barLines.append(QLineF(x, rect.top(), x, bottom))
             elif x % (note_len) == 0:
                 noteLines.append(QLineF(x, rect.top(), x, bottom))
-            elif x % (self.note_min_length * (self.min_note_split / self.min_visible_split )) == 0:
+            elif x % (self.note_min_length * (min_note_split / min_visible_split )) == 0:
                 minSplitLines.append(QLineF(x, rect.top(), x, bottom))
 
             x += self.note_min_length
