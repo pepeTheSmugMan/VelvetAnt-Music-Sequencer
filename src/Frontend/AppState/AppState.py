@@ -10,12 +10,13 @@ class trackInfo:
     scale: dict
 
 
+
 class AppState:
     
     def __init__(self):
 
         self.tempo: int = 180
-        self.current_note_length = 4
+        self.current_note_length = 4        #last clicked note (in minimal units)
         self.tracks: list[trackInfo] = []
         self.current_track: trackInfo | None = None
 

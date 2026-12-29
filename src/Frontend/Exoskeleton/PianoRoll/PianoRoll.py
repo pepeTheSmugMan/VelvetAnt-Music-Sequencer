@@ -4,6 +4,8 @@ from PySide6.QtGui import Qt
 from .Note import Note
 from .GridScene import GridScene
 
+
+
 class PianoRoll(QWidget):
 
     def __init__(self, adapter, parent=None):

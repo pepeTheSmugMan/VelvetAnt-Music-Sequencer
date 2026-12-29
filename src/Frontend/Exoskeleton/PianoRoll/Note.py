@@ -55,11 +55,17 @@ class Note(QGraphicsRectItem):
         if self.resizing:
             width = event.pos().x()
 
+            visible_split = (
+                self.parentGrid.note_min_length
+                * self.parentGrid.min_note_split
+                / self.parentGrid.min_visible_split
+            )
+
             # Snap width to grid
-            width = round(width / self.parentGrid.note_min_length) * self.parentGrid.note_min_length
+            width = round(width / visible_split) * visible_split
 
             # Enforce minimum width
-            width = max(self.parentGrid.note_min_length, width)
+            width = max(visible_split, width)
 
             self.setRect(
                 0,
@@ -105,6 +111,8 @@ class Note(QGraphicsRectItem):
             self.previous_y = self.pos().y()
 
         return super().itemChange(change, value)
+
+
 
     def play(self):
         self.adapter.pianoroll_to_melody(

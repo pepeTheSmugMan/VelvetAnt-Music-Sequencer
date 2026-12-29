@@ -3,14 +3,14 @@ from PySide6.QtGui import *
 from PySide6.QtCore import *
 
 class GridScene(QGraphicsScene):
-    """QGraphicsScene overwritten to draw a grid in the background for the notes"""
+    """QGraphicsScene overwritten to draw a grid in the background for the tracks"""
 
     def __init__(self, adapter, parent=None):
         super().__init__(parent)
         self.adapter = adapter
 
-        self.track_min_length = 10    # minimal note length
-        self.track_height = 100  # static note height
+        self.track_min_length = 10    # minimal track length
+        self.track_height = 100  # static track height
 
         track = self.adapter.get_current_track()
         self.grid_height = 5 #TODO: make easily expandable

@@ -13,7 +13,7 @@ class Track(QGraphicsRectItem):
         super().__init__(
             0, 
             0, 
-            self.parentGrid.track_min_length * self.parentGrid.adapter.get_note_length(), # length of last resized note
+            self.parentGrid.track_min_length * self.parentGrid.adapter.get_track_length(), # length of last resized track
             self.parentGrid.track_height)
 
         self.setFlag(QGraphicsItem.GraphicsItemFlag.ItemIsMovable)
@@ -68,7 +68,7 @@ class Track(QGraphicsRectItem):
                 self.parentGrid.track_height
             )
 
-            self.parentGrid.adapter.set_note_length(
+            self.parentGrid.adapter.set_track_length(
                 int(width / self.parentGrid.track_min_length)
             )
 

@@ -3,6 +3,7 @@ from PySide6.QtGui import Qt
 
 from .Track import Track
 from .GridScene import GridScene
+from .TrackButton import TrackButton
 
 class TrackRoll(QWidget):
 
@@ -66,18 +67,18 @@ class TrackRoll(QWidget):
     def mousePressEvent(self, event):
 
         if (event.button() == Qt.MouseButton.LeftButton):
-            note = Track(self.scene, adapter=self.adapter)
-            self.scene.addItem(note)
+            track = Track(self.scene, adapter=self.adapter)
+            self.scene.addItem(track)
 
             pos = self.view.mapFromParent(event.position().toPoint())
             pos = self.view.mapToScene(pos)
 
             # add offset so we can create center of grid cells and not top left edge
-            note.setPos(
+            track.setPos(
                 pos.x() - self.scene.track_min_length / 2,
                 pos.y() - self.scene.track_height / 2
             )
 
     def getMelody(self):
-        """Returns 3 items: graphical rect items of notes, minimal length and height of graphical notes"""
+        """Returns 3 items: graphical rect items of tracks, minimal length and height of graphical tracks"""
         return self.scene.items(), self.scene.track_min_length, self.scene.track_height
