@@ -39,7 +39,7 @@ class Instrument(ABC):
         for note in segment.notes:
 
             sound = self.create_tone(note.duration * speed, note.pitch)
-            index = int(self.sample_rate * note.start * speed)
+            index = int(self.sample_rate * (note.start - segment.start) * speed)
 
             try:
                 output[index:(index+len(sound))] += sound

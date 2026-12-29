@@ -36,7 +36,7 @@ class GridScene(QGraphicsScene):
 
         
         metre = self.adapter.metre()
-        min_note_split = self.adapter.note_split()
+        min_note_split = self.adapter.NOTE_SPLIT()
         min_visible_split = self.adapter.visible_split()
         note_len = self.note_min_length * (min_note_split / metre[1])
 

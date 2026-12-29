@@ -91,6 +91,10 @@ class PianoRoll(QWidget):
         button2.clicked.connect(lambda _ : adapter.pianoroll_to_melody(self.getMelody()))
         VLayout2.addWidget(button2)
 
+        button3 = QPushButton('Play (sigma)')
+        button3.clicked.connect(lambda _ : adapter.update_track(self.getMelody()))
+        VLayout2.addWidget(button3)
+
         HLayout1.addLayout(VLayout2)
 
         VLayout0.addLayout(HLayout1)

@@ -58,7 +58,7 @@ class Note(QGraphicsRectItem):
             # calculate snapping unit
             visible_split = (
                 self.parentGrid.note_min_length
-                * self.adapter.note_split()
+                * self.adapter.NOTE_SPLIT()
                 / self.adapter.visible_split()
             )
 
@@ -95,7 +95,7 @@ class Note(QGraphicsRectItem):
         if change == QGraphicsItem.GraphicsItemChange.ItemPositionChange:
             visible_split = (
                 self.parentGrid.note_min_length
-                * self.adapter.note_split()
+                * self.adapter.NOTE_SPLIT()
                 / self.adapter.visible_split()
             )
             x = round(value.x() / visible_split) * visible_split

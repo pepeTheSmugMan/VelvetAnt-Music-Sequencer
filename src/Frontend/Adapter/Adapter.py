@@ -1,6 +1,10 @@
+from .AudioPlayer import AudioPlayer
+
 from Backend.Antennae import Data
 from Backend.Chrysalis import Mixer
 from Backend.Chirp import Presets
+
+from Frontend.AppState import TrackData
 
 import sounddevice
 from scipy.io import wavfile
@@ -15,41 +19,40 @@ class Adapter:
         self.main_window = None
         self.app_state = None
 
+
     def pianoroll_to_melody(self, melodyInfo, singleNote = False):
-        
+        AudioPlayer.pianoroll_to_melody(self, melodyInfo, singleNote)
+    
+
+    def update_track(self, melodyInfo):
         notes = melodyInfo[0]
         min_length = melodyInfo[1]
         height = melodyInfo[2]
 
-        gridUnitLengthSec = (60.0 / self.app_state.tempo)/4.0   # 1 min_length to seconds
-        segment = Data.Segment(0.0, 30.0, [])
+        scaleKeys = list(self.get_current_track().scale.keys())
 
+        self.app_state.current_track.segments[0].notes = []
         for note in notes:
+            #! currently just for 1st segment
+            notePitchKey = scaleKeys[int(note.pos().y() / height)]
 
-            notePitch = list(self.get_current_track().scale.keys())[int(note.pos().y() / height)]
-            #print("NOTEPITCH ", notePitch, self.get_current_track().scale[notePitch])
-
-            if singleNote:
-                segment = Data.Segment(0.0, 10.0, [])
-                newNote = Data.Note(
-                    start= 0 / min_length * gridUnitLengthSec,
-                    duration= 4 * gridUnitLengthSec,
-                    pitch=self.get_current_track().scale[notePitch]
+            self.app_state.current_track.segments[0].notes.append(
+                TrackData.note(
+                    start=note.pos().x() / min_length,
+                    length=note.rect().width() / min_length,
+                    scaleKey=notePitchKey
                 )
-            else:
-                newNote = Data.Note(
-                    start=note.pos().x() / min_length * gridUnitLengthSec,
-                    duration=note.rect().width() / min_length * gridUnitLengthSec,
-                    pitch=self.get_current_track().scale[notePitch]
-                )
-            segment.notes.append(newNote)
-        
-        #print(segment, segment.notes)
+            )
 
-        sound = Mixer.segment_to_melody(self.get_current_track().instrument, segment)
+        #TODO: separate later
+        self.track_to_melody(self.app_state.current_track)
 
+
+    def track_to_melody(self, track):
+        sound = AudioPlayer.appstate_track_to_melody(self, track)
         wavfile.write("output.wav", 44100, sound.astype("float32"))
         sounddevice.play(sound)
+
 
     def get_current_track(self):
         return self.app_state.current_track
@@ -68,8 +71,8 @@ class Adapter:
     def metre(self):
         return self.app_state.metre
     
-    def note_split(self):
-        return self.app_state.note_split
+    def NOTE_SPLIT(self):
+        return self.app_state.NOTE_SPLIT
     
     def visible_split(self):
         return self.app_state.visible_split

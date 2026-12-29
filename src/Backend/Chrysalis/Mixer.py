@@ -7,7 +7,7 @@ class Mixer:
     @staticmethod
     def segment_to_melody(instrument, segment):
         audio = instrument.create_melody(segment, Mixer.speed)
-        return Mixer.clip(audio)
+        return Mixer.clip(audio) # replace with limiter
 
     @staticmethod
     def clip(audio):
